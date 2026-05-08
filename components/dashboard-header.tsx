@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
+import { ThemePicker } from '@/components/theme-picker'
 
 interface DashboardHeaderProps {
   email?: string
@@ -28,6 +29,7 @@ export function DashboardHeader({ email }: DashboardHeaderProps) {
           )}
         </div>
         <div className="flex items-center gap-2">
+          <ThemePicker />
           <Button variant="outline" size="sm" asChild>
             <Link href="/dashboard/reports">Reports</Link>
           </Button>
