@@ -11,7 +11,7 @@ import {
 
 const themes: { id: ColorScheme; name: string; preview: string[] }[] = [
   { id: 'default', name: 'Default', preview: ['#171717', '#f5f5f5', '#404040'] },
-  { id: 'pink', name: 'Pink', preview: ['#db2777', '#fdf2f8', '#be185d'] },
+  { id: 'pink', name: 'Hot Pink', preview: ['#ff1493', '#ffe4ec', '#ff69b4'] },
   { id: 'midnight', name: 'Midnight', preview: ['#0f172a', '#f8fafc', '#1e293b'] },
   { id: 'ocean', name: 'Ocean', preview: ['#0891b2', '#ecfeff', '#0e7490'] },
   { id: 'forest', name: 'Forest', preview: ['#15803d', '#f0fdf4', '#166534'] },
