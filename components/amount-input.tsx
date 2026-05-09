@@ -7,6 +7,13 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
+const CATEGORY_SUGGESTIONS: Record<Category, string[]> = {
+  food: ['Starbucks', 'Chipotle', 'McDonald\'s', 'Grocery Store', 'Uber Eats', 'DoorDash'],
+  transportation: ['Lyft', 'Uber', 'Gas Station', 'Parking', 'Metro/Bus', 'Toll'],
+  clothes: ['Zara', 'H&M', 'Nike', 'Target', 'Amazon', 'Nordstrom'],
+  other: ['Amazon', 'Pharmacy', 'Entertainment', 'Subscription', 'Gift', 'Bills'],
+}
+
 interface AmountInputProps {
   category: Category
   onSubmit: (amount: number, description?: string) => void
@@ -19,6 +26,7 @@ export function AmountInput({ category, onSubmit, onBack, isLoading }: AmountInp
   const [description, setDescription] = useState('')
   
   const categoryInfo = CATEGORIES.find((c) => c.id === category)!
+  const suggestions = CATEGORY_SUGGESTIONS[category]
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -69,13 +77,32 @@ export function AmountInput({ category, onSubmit, onBack, isLoading }: AmountInp
           />
         </div>
 
-        <Input
-          type="text"
-          placeholder="Add a note (optional)"
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-          className="h-12"
-        />
+        <div className="space-y-2">
+          <Input
+            type="text"
+            placeholder="Add a note (optional)"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            className="h-12"
+          />
+          <div className="flex flex-wrap gap-2">
+            {suggestions.map((suggestion) => (
+              <button
+                key={suggestion}
+                type="button"
+                onClick={() => setDescription(suggestion)}
+                className={cn(
+                  'px-3 py-1.5 text-sm rounded-full border transition-colors',
+                  description === suggestion
+                    ? 'bg-primary text-primary-foreground border-primary'
+                    : 'bg-secondary text-secondary-foreground border-border hover:bg-accent'
+                )}
+              >
+                {suggestion}
+              </button>
+            ))}
+          </div>
+        </div>
 
         <Button 
           type="submit" 
