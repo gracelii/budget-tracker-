@@ -31,6 +31,9 @@ export function DashboardHeader({ email }: DashboardHeaderProps) {
         <div className="flex items-center gap-2">
           <ThemePicker />
           <Button variant="outline" size="sm" asChild>
+            <Link href="/dashboard/history">History</Link>
+          </Button>
+          <Button variant="outline" size="sm" asChild>
             <Link href="/dashboard/reports">Reports</Link>
           </Button>
           <Button variant="ghost" size="sm" onClick={handleSignOut}>
