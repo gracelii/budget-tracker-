@@ -22,6 +22,24 @@ export interface DailyReport {
   created_at: string
 }
 
+export interface Income {
+  id: string
+  user_id: string
+  amount: number
+  source: string | null
+  created_at: string
+}
+
+export const INCOME_SOURCES = [
+  'Salary',
+  'Freelance',
+  'Tips',
+  'Side Hustle',
+  'Investment',
+  'Gift',
+  'Other',
+] as const
+
 export interface CategoryInfo {
   id: Category
   label: string

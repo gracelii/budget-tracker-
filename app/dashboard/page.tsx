@@ -2,6 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import { DashboardHeader } from '@/components/dashboard-header'
 import { ExpenseTracker } from '@/components/expense-tracker'
+import { IncomeTracker } from '@/components/income-tracker'
 import { DailyReportNotification } from '@/components/daily-report-notification'
 
 export default async function DashboardPage() {
@@ -15,8 +16,11 @@ export default async function DashboardPage() {
   return (
     <div className="min-h-screen bg-background">
       <DashboardHeader email={user.email} />
-      <main className="max-w-2xl mx-auto pb-8">
+      <main className="max-w-2xl mx-auto pb-8 space-y-6">
         <ExpenseTracker userId={user.id} />
+        <div className="px-4">
+          <IncomeTracker userId={user.id} />
+        </div>
       </main>
       <DailyReportNotification userId={user.id} />
     </div>
