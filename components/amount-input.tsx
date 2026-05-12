@@ -7,7 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { cn } from '@/lib/utils'
 
-const CATEGORY_SUGGESTIONS: Record<Category, string[]> = {
+const DEFAULT_SUGGESTIONS: Record<Category, string[]> = {
   food: ['Starbucks', 'Chipotle', 'McDonald\'s', 'Grocery Store', 'Uber Eats', 'DoorDash'],
   transportation: ['Lyft', 'Uber', 'Gas Station', 'Parking', 'Metro/Bus', 'Toll'],
   clothes: ['Zara', 'H&M', 'Nike', 'Target', 'Amazon', 'Nordstrom'],
@@ -19,14 +19,19 @@ interface AmountInputProps {
   onSubmit: (amount: number, description?: string) => void
   onBack: () => void
   isLoading?: boolean
+  frequentDescriptions?: string[]
 }
 
-export function AmountInput({ category, onSubmit, onBack, isLoading }: AmountInputProps) {
+export function AmountInput({ category, onSubmit, onBack, isLoading, frequentDescriptions }: AmountInputProps) {
   const [amount, setAmount] = useState('')
   const [description, setDescription] = useState('')
   
   const categoryInfo = CATEGORIES.find((c) => c.id === category)!
-  const suggestions = CATEGORY_SUGGESTIONS[category]
+  
+  // Use frequent descriptions if available, otherwise fall back to defaults
+  const suggestions = frequentDescriptions && frequentDescriptions.length > 0
+    ? frequentDescriptions
+    : DEFAULT_SUGGESTIONS[category]
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()

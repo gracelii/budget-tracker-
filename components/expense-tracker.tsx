@@ -30,6 +30,52 @@ async function fetchTodayExpenses(userId: string): Promise<Expense[]> {
   return data || []
 }
 
+async function fetchFrequentDescriptions(userId: string): Promise<Record<Category, string[]>> {
+  const supabase = createClient()
+  
+  const { data, error } = await supabase
+    .from('expenses')
+    .select('category, description')
+    .eq('user_id', userId)
+    .not('description', 'is', null)
+    .order('created_at', { ascending: false })
+    .limit(500)
+  
+  if (error) throw error
+  
+  // Count frequency of each description per category
+  const counts: Record<Category, Record<string, number>> = {
+    food: {},
+    transportation: {},
+    clothes: {},
+    other: {},
+  }
+  
+  for (const expense of data || []) {
+    if (expense.description) {
+      const cat = expense.category as Category
+      counts[cat][expense.description] = (counts[cat][expense.description] || 0) + 1
+    }
+  }
+  
+  // Sort by frequency and return top 6 per category
+  const result: Record<Category, string[]> = {
+    food: [],
+    transportation: [],
+    clothes: [],
+    other: [],
+  }
+  
+  for (const cat of Object.keys(counts) as Category[]) {
+    result[cat] = Object.entries(counts[cat])
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 6)
+      .map(([desc]) => desc)
+  }
+  
+  return result
+}
+
 export function ExpenseTracker({ userId }: ExpenseTrackerProps) {
   const [step, setStep] = useState<'category' | 'amount'>('category')
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null)
@@ -40,6 +86,12 @@ export function ExpenseTracker({ userId }: ExpenseTrackerProps) {
     ['expenses', userId],
     () => fetchTodayExpenses(userId),
     { refreshInterval: 30000 }
+  )
+
+  const { data: frequentDescriptions } = useSWR(
+    ['frequent-descriptions', userId],
+    () => fetchFrequentDescriptions(userId),
+    { revalidateOnFocus: false }
   )
 
   const handleCategorySelect = useCallback((category: Category) => {
@@ -68,8 +120,9 @@ export function ExpenseTracker({ userId }: ExpenseTrackerProps) {
       
       if (error) throw error
       
-      // Refresh expenses
+      // Refresh expenses and suggestions
       mutate(['expenses', userId])
+      mutate(['frequent-descriptions', userId])
       
       // Show success and reset
       setShowSuccess(true)
@@ -124,6 +177,7 @@ export function ExpenseTracker({ userId }: ExpenseTrackerProps) {
           onSubmit={handleSubmit}
           onBack={handleBack}
           isLoading={isSubmitting}
+          frequentDescriptions={frequentDescriptions?.[selectedCategory!]}
         />
       )}
     </div>
