@@ -40,6 +40,34 @@ export const INCOME_SOURCES = [
   'Other',
 ] as const
 
+export interface Subscription {
+  id: string
+  user_id: string
+  name: string
+  amount: number
+  billing_cycle: 'monthly' | 'yearly'
+  next_billing_date: string | null
+  is_active: boolean
+  created_at: string
+}
+
+export const COMMON_SUBSCRIPTIONS = [
+  'Netflix',
+  'Spotify',
+  'Apple Music',
+  'YouTube Premium',
+  'Amazon Prime',
+  'Disney+',
+  'HBO Max',
+  'Hulu',
+  'iCloud',
+  'Google One',
+  'Adobe Creative Cloud',
+  'Microsoft 365',
+  'Gym Membership',
+  'ChatGPT Plus',
+] as const
+
 export interface CategoryInfo {
   id: Category
   label: string
